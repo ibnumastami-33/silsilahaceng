@@ -1,0 +1,2123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Forum Keluarga Besar Bani Haji Aceng Bin Pudin</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Vue 3 CDN -->
+    <script src="https://unpkg.com/vue@3/dist/vue.global.js"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Plus Jakarta Sans -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&display=swap">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            200: '#a7f3d0',
+                            600: '#059669',
+                            700: '#047857',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22'
+                        },
+                        amber: {
+                            300: '#fcd34d',
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        [v-cloak] { display: none !important; }
+        .bg-pattern {
+            background-color: #064e3b;
+            background-image: radial-gradient(rgba(16, 185, 129, 0.25) 1px, transparent 1px), radial-gradient(rgba(245, 158, 11, 0.15) 1px, #064e3b 1px);
+            background-size: 24px 24px;
+            background-position: 0 0, 12px 12px;
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* Print styles */
+        @media print {
+            header, nav, .no-print, button {
+                display: none !important;
+            }
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            .print-full-width {
+                width: 100% !important;
+                max-width: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+            }
+            .page-break {
+                page-break-before: always;
+            }
+        }
+    </style>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans antialiased min-h-screen flex flex-col selection:bg-emerald-500 selection:text-white">
+
+    <div id="app" v-cloak class="flex-grow flex flex-col min-h-screen">
+        
+        <!-- Header / Banner Main -->
+        <header class="bg-pattern text-white shadow-xl border-b-4 border-amber-500 sticky top-0 z-30">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 sm:py-5">
+                <div class="flex items-center justify-between gap-4">
+                    
+                    <!-- Judul Utama Portal & Logo Badge -->
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-500 rounded-2xl flex items-center justify-center text-slate-900 shadow-lg font-black text-xl border-2 border-amber-300 shrink-0">
+                            <i class="fa-solid fa-people-roof text-lg sm:text-2xl"></i>
+                        </div>
+                        <div>
+                            <span class="text-[10px] sm:text-xs font-bold uppercase tracking-widest text-amber-300 block">Sistem Database & Pendataan Silsilah Keturunan</span>
+                            <h1 class="text-base sm:text-2xl font-black tracking-tight text-white leading-tight drop-shadow">
+                                H. ACENG BIN PUDIN & HJ. ENO BINTI ENTONG
+                            </h1>
+                        </div>
+                    </div>
+
+                    <!-- Admin Toggle -->
+                    <div class="hidden md:flex items-center space-x-3">
+                        <!-- Button Status Admin Login & Ubah Sandi -->
+                        <div class="flex items-center gap-2">
+                            <button v-if="isAdmin" @click="openChangePasswordModal" 
+                                    class="bg-emerald-900/90 hover:bg-emerald-800 text-amber-300 border border-amber-500/50 px-3 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 shadow-sm"
+                                    title="Ubah Kata Sandi Admin">
+                                <i class="fa-solid fa-key text-amber-400"></i>
+                                <span>Ubah Sandi</span>
+                            </button>
+                            <button @click="isAdmin ? logoutAdmin() : openAdminModal()" 
+                                    :class="isAdmin ? 'bg-amber-500 text-slate-900 border-amber-400 hover:bg-amber-400' : 'bg-emerald-900/80 text-emerald-100 border-emerald-700 hover:bg-emerald-800'"
+                                    class="flex items-center gap-2 px-3.5 py-2 rounded-xl border text-xs font-bold transition shadow-sm">
+                                <i :class="isAdmin ? 'fa-solid fa-user-shield text-slate-900' : 'fa-solid fa-lock text-amber-400'"></i>
+                                <span>{{ isAdmin ? 'Admin (Keluar)' : 'Login Admin' }}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Mobile Menu Hamburger Button -->
+                    <div class="flex md:hidden items-center space-x-2">
+                        <button @click="mobileMenuOpen = !mobileMenuOpen" class="p-2 rounded-xl bg-emerald-900/80 text-amber-400 border border-emerald-700 focus:outline-none">
+                            <i :class="mobileMenuOpen ? 'fa-xmark' : 'fa-bars'" class="fa-solid text-xl"></i>
+                        </button>
+                    </div>
+
+                </div>
+            </div>
+
+            <nav class="bg-emerald-950/95 backdrop-blur border-t border-emerald-800/80 hidden md:block">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div class="flex items-center justify-between h-13 py-1">
+                        <div class="flex space-x-1 sm:space-x-1.5 overflow-x-auto no-scrollbar py-1">
+                            <button @click="currentTab = 'dashboard'" :class="tabClass('dashboard')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-pie"></i> Dashboard
+                            </button>
+                            <button @click="currentTab = 'list'" :class="tabClass('list')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-address-book"></i> Daftar Keluarga
+                            </button>
+                            <button @click="currentTab = 'tree'" :class="tabClass('tree')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-sitemap"></i> Pohon Silsilah
+                            </button>
+                            <button @click="currentTab = 'agenda'" :class="tabClass('agenda')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-calendar-days text-amber-300"></i> Agenda & Haul
+                            </button>
+                            <button @click="currentTab = 'announcements'" :class="tabClass('announcements')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-bullhorn text-amber-300"></i> Pengumuman
+                            </button>
+                            <button @click="currentTab = 'stats'" :class="tabClass('stats')" class="px-3.5 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5">
+                                <i class="fa-solid fa-chart-bar"></i> Analisis
+                            </button>
+                        </div>
+
+                        <!-- Shortcut Tambah Data & Print -->
+                        <div class="flex items-center gap-2">
+                            <button @click="triggerPrint" class="px-3 py-2 rounded-xl text-xs font-bold bg-emerald-900/90 text-amber-300 border border-emerald-700 hover:bg-emerald-800 transition flex items-center gap-1.5 shrink-0" title="Cetak / PDF">
+                                <i class="fa-solid fa-print"></i> Cetak
+                            </button>
+                            <button @click="openAddModal" class="px-3.5 py-2 rounded-xl text-xs font-black bg-gradient-to-r from-amber-400 to-amber-500 hover:from-amber-300 hover:to-amber-400 text-slate-950 shadow-md transition-all transform hover:-translate-y-0.5 flex items-center gap-1.5 shrink-0">
+                                <i class="fa-solid fa-user-plus"></i> Tambah Anggota
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile Drawer Menu -->
+            <div v-if="mobileMenuOpen" class="md:hidden bg-emerald-950 border-t border-emerald-800 px-4 pt-3 pb-5 space-y-2 shadow-2xl animate-fade-in">
+                <div class="flex items-center justify-end pb-3 border-b border-emerald-800/80 mb-2">
+                    <button @click="isAdmin ? logoutAdmin() : openAdminModal()" class="text-xs font-bold text-amber-300 bg-emerald-900/80 border border-emerald-700 px-3 py-1 rounded-lg">
+                        <i :class="isAdmin ? 'fa-solid fa-user-shield' : 'fa-solid fa-lock'" class="mr-1"></i>
+                        {{ isAdmin ? 'Admin (Keluar)' : 'Login Admin' }}
+                    </button>
+                </div>
+
+                <button @click="currentTab = 'dashboard'; mobileMenuOpen = false" :class="mobileTabClass('dashboard')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+                    <i class="fa-solid fa-chart-pie text-emerald-400 w-5"></i> Dashboard Utama
+                </button>
+                <button @click="currentTab = 'list'; mobileMenuOpen = false" :class="mobileTabClass('list')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+                    <i class="fa-solid fa-address-book text-emerald-400 w-5"></i> Daftar Keluarga
+                </button>
+                <button @click="currentTab = 'tree'; mobileMenuOpen = false" :class="mobileTabClass('tree')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+                    <i class="fa-solid fa-sitemap text-emerald-400 w-5"></i> Pohon Silsilah
+                </button>
+                <button @click="currentTab = 'agenda'; mobileMenuOpen = false" :class="mobileTabClass('agenda')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+                    <i class="fa-solid fa-calendar-days text-amber-400 w-5"></i> Agenda Ultah & Haul
+                </button>
+                <button @click="currentTab = 'announcements'; mobileMenuOpen = false" :class="mobileTabClass('announcements')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+                    <i class="fa-solid fa-bullhorn text-amber-400 w-5"></i> Pengumuman Keluarga
+                </button>
+                <button @click="currentTab = 'stats'; mobileMenuOpen = false" :class="mobileTabClass('stats')" class="w-full text-left px-4 py-2.5 rounded-xl text-sm font-semibold flex items-center gap-3">
+                    <i class="fa-solid fa-chart-bar text-emerald-400 w-5"></i> Analisis Demografi
+                </button>
+
+                <div class="pt-2 flex flex-col gap-2">
+                    <button @click="openAddModal(); mobileMenuOpen = false" class="w-full py-2.5 bg-amber-500 text-slate-900 font-bold rounded-xl text-center text-sm shadow-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-user-plus"></i> Tambah Anggota Keluarga Baru
+                    </button>
+                    <button @click="triggerPrint(); mobileMenuOpen = false" class="w-full py-2.5 bg-emerald-900 text-amber-300 font-bold rounded-xl text-center text-sm border border-emerald-700 flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-print"></i> Cetak / Ekspor PDF
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 flex-grow w-full print-full-width">
+
+            <!-- Indicator Sync Status -->
+            <div v-if="isLoadingData" class="mb-6 bg-emerald-50 border border-emerald-200 text-emerald-900 p-4 rounded-2xl flex items-center justify-between shadow-sm animate-pulse">
+                <div class="flex items-center gap-3">
+                    <i class="fa-solid fa-circle-notch fa-spin text-xl text-emerald-600"></i>
+                    <div>
+                        <h4 class="font-bold text-sm">Sinkronisasi Google Spreadsheet...</h4>
+                        <p class="text-xs text-emerald-700">Mengambil & memperbarui data silsilah terkini.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ================= TAB 1: DASHBOARD ================= -->
+            <div v-if="currentTab === 'dashboard'" class="space-y-6">
+                
+                <!-- Hero Banner -->
+                <div class="bg-gradient-to-r from-emerald-900 via-emerald-800 to-emerald-700 rounded-3xl p-6 sm:p-8 text-white shadow-xl relative overflow-hidden border border-emerald-600/30">
+                    <div class="relative z-10 flex flex-col md:flex-row items-center justify-between gap-6">
+                        <div class="space-y-2 text-center md:text-left max-w-2xl">
+                            <span class="inline-block bg-amber-400/20 text-amber-300 text-xs font-extrabold px-3 py-1 rounded-full border border-amber-400/30">
+                                <i class="fa-solid fa-heart mr-1"></i> Silaturahmi & Penghormatan Leluhur
+                            </span>
+                            <h2 class="text-2xl sm:text-3xl font-black tracking-tight leading-tight">
+                                Selamat Datang di Portal Silsilah Keluarga
+                            </h2>
+                            <p class="text-emerald-100 text-xs sm:text-sm leading-relaxed">
+                                Pendataan resmi keturunan H. Aceng Bin Pudin & HJ. Eno Binti Entong. Temukan garis silsilah, kontak sanak saudara, agenda haul/ultah, serta informasi pemakaman secara terpadu.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fast Shortcut Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div @click="currentTab = 'agenda'" class="bg-gradient-to-br from-amber-50 to-amber-100/80 border border-amber-300 hover:border-amber-500 p-4 rounded-2xl cursor-pointer transition shadow-sm hover:shadow-md flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-amber-500 text-slate-900 rounded-xl flex items-center justify-center font-bold text-lg shrink-0">
+                                <i class="fa-solid fa-cake-candles"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-amber-950 text-xs sm:text-sm">Agenda & Haul Bulan Ini</h4>
+                                <p class="text-[11px] text-amber-800 font-medium">{{ upcomingBirthdaysCount }} Ultah & {{ upcomingHaulsCount }} Haul Almarhum</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-amber-600 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+
+                    <div @click="currentTab = 'announcements'" class="bg-gradient-to-br from-emerald-50 to-emerald-100/80 border border-emerald-300 hover:border-emerald-500 p-4 rounded-2xl cursor-pointer transition shadow-sm hover:shadow-md flex items-center justify-between group">
+                        <div class="flex items-center space-x-3">
+                            <div class="w-10 h-10 bg-emerald-800 text-amber-300 rounded-xl flex items-center justify-center font-bold text-lg shrink-0">
+                                <i class="fa-solid fa-bullhorn"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-extrabold text-emerald-950 text-xs sm:text-sm">Pengumuman Silaturahmi</h4>
+                                <p class="text-[11px] text-emerald-800 font-medium">{{ announcements.length }} Kabar Berita & Arisan</p>
+                            </div>
+                        </div>
+                        <i class="fa-solid fa-chevron-right text-emerald-600 group-hover:translate-x-1 transition-transform"></i>
+                    </div>
+                </div>
+
+                <!-- Stats Summary Cards Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3 sm:space-x-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-emerald-100 text-emerald-800 rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-users"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Terdata</p>
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-800">{{ members.length }} <span class="text-xs font-normal text-slate-500">Jiwa</span></h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3 sm:space-x-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-blue-100 text-blue-700 rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-mars"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Laki-Laki</p>
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-800">{{ countGender('Laki-laki') }} <span class="text-xs font-normal text-slate-500">Orang</span></h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3 sm:space-x-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-pink-100 text-pink-700 rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-venus"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Perempuan</p>
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-800">{{ countGender('Perempuan') }} <span class="text-xs font-normal text-slate-500">Orang</span></h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3 sm:space-x-4">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-amber-100 text-amber-700 rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-heart-pulse"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Masih Hidup</p>
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-800">{{ countStatus('Masih Hidup') }} <span class="text-xs font-normal text-slate-500">Jiwa</span></h3>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-4 sm:p-5 rounded-2xl shadow-sm border border-slate-200/80 flex items-center space-x-3 sm:space-x-4 col-span-2 sm:col-span-1">
+                        <div class="w-10 h-10 sm:w-12 sm:h-12 bg-slate-200 text-slate-700 rounded-2xl flex items-center justify-center text-lg sm:text-xl font-bold shrink-0">
+                            <i class="fa-solid fa-ribbon"></i>
+                        </div>
+                        <div>
+                            <p class="text-[10px] sm:text-[11px] font-bold text-slate-400 uppercase tracking-wider">Almarhum/ah</p>
+                            <h3 class="text-xl sm:text-2xl font-black text-slate-800">{{ countStatus('Wafat / Almarhum') }} <span class="text-xs font-normal text-slate-500">Jiwa</span></h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between mb-5 gap-2">
+                        <div>
+                            <h3 class="text-lg font-black text-slate-900">10 Jalur Keturunan Utama Haji Aceng</h3>
+                            <p class="text-xs text-slate-500">Klik salah satu pilar untuk memfilter anggota keluarga</p>
+                        </div>
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-3 py-1 rounded-full self-start sm:self-auto">
+                            10 Pilar Utama
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-3">
+                        <div v-for="k in keturunanList" :key="k" 
+                             @click="filterByKeturunan(k)"
+                             class="bg-slate-50 hover:bg-emerald-50/80 border border-slate-200 hover:border-emerald-400 p-4 rounded-2xl cursor-pointer transition flex flex-col justify-between group shadow-2xs hover:shadow-md">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-wider group-hover:text-emerald-700">Jalur</span>
+                                <span class="text-xs font-black bg-emerald-800 text-amber-300 px-2 py-0.5 rounded-full">{{ getCountByKeturunan(k) }}</span>
+                            </div>
+                            <h4 class="font-black text-slate-800 group-hover:text-emerald-900 text-sm sm:text-base leading-snug">{{ k }}</h4>
+                            <p class="text-[10px] text-emerald-600 font-bold mt-2 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                                <span>Buka Anggota</span>
+                                <i class="fa-solid fa-arrow-right text-[9px]"></i>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Added Members Table -->
+                <div class="bg-white rounded-3xl p-6 shadow-sm border border-slate-200/80">
+                    <div class="flex items-center justify-between mb-4">
+                        <h3 class="text-lg font-black text-slate-900">Anggota Baru Ditambahkan</h3>
+                        <button @click="currentTab = 'list'" class="text-xs font-bold text-emerald-700 hover:text-emerald-800 flex items-center gap-1">
+                            Lihat Semua Directory <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="overflow-x-auto rounded-xl border border-slate-200">
+                        <table class="w-full text-xs sm:text-sm text-left text-slate-600">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-50 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3 font-extrabold">Foto / Nama</th>
+                                    <th class="px-4 py-3 font-extrabold">Keturunan Dari</th>
+                                    <th class="px-4 py-3 font-extrabold">Generasi</th>
+                                    <th class="px-4 py-3 font-extrabold">L/P</th>
+                                    <th class="px-4 py-3 font-extrabold">Status Kehidupan</th>
+                                    <th class="px-4 py-3 text-right font-extrabold">Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr v-for="m in recentMembers" :key="m.id" class="hover:bg-emerald-50/50 transition">
+                                    <td class="px-4 py-3 font-bold text-slate-900 flex items-center gap-3">
+                                        <div class="w-8 h-8 rounded-full bg-slate-200 overflow-hidden shrink-0 border border-slate-300 flex items-center justify-center font-bold text-xs">
+                                            <img v-if="m.fotoUrl" :src="m.fotoUrl" @error="onImageError" class="w-full h-full object-cover">
+                                            <span v-else>{{ m.nama ? m.nama.charAt(0).toUpperCase() : '?' }}</span>
+                                        </div>
+                                        <div>
+                                            {{ m.nama }}
+                                            <span v-if="m.statusKehidupan === 'Wafat / Almarhum'" class="text-[10px] font-bold text-slate-500 italic ml-1">(Alm.)</span>
+                                            <div v-if="m.panggilan" class="text-xs text-slate-400 font-normal">({{ m.panggilan }})</div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-bold px-2.5 py-0.5 rounded-lg">
+                                            {{ m.keturunan }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3 text-xs font-medium">{{ m.generasi }}</td>
+                                    <td class="px-4 py-3">
+                                        <span :class="m.gender === 'Laki-laki' ? 'text-blue-600' : 'text-pink-600'" class="font-bold">
+                                            {{ m.gender === 'Laki-laki' ? 'L' : 'P' }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span :class="m.statusKehidupan === 'Masih Hidup' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'"
+                                              class="text-[10px] font-bold px-2.5 py-0.5 rounded-full uppercase flex items-center gap-1 w-fit">
+                                            <i v-if="m.statusKehidupan === 'Wafat / Almarhum'" class="fa-solid fa-ribbon text-slate-500 text-[9px]"></i>
+                                            {{ m.statusKehidupan }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3 text-right">
+                                        <button @click="viewDetail(m)" class="text-slate-400 hover:text-emerald-700 p-1.5 rounded-lg hover:bg-slate-100">
+                                            <i class="fa-solid fa-eye"></i> Detail
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr v-if="members.length === 0">
+                                    <td colspan="6" class="text-center py-8 text-slate-400">Belum ada data anggota keluarga terdaftar.</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 2: DAFTAR KELUARGA (DIRECTORY & FILTER) ================= -->
+            <div v-if="currentTab === 'list'" class="space-y-6">
+                
+                <div class="bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    
+                    <!-- Search & Filter Control Bar -->
+                    <div class="flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between mb-6">
+                        
+                        <!-- Search Box -->
+                        <div class="relative flex-grow max-w-md">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400"></i>
+                            <input v-model="searchQuery" type="text" placeholder="Cari nama, makam, domisili, ortu..." 
+                                   class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm">
+                        </div>
+
+                        <!-- Filters Dropdowns & View Toggle -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <!-- Filter Keturunan -->
+                            <select v-model="filterKeturunan" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="">-- Semua Keturunan --</option>
+                                <option v-for="t in keturunanList" :key="t" :value="t">{{ t }}</option>
+                            </select>
+
+                            <!-- Filter Generasi -->
+                            <select v-model="filterGenerasi" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="">-- Semua Generasi --</option>
+                                <option v-for="g in allGenList" :key="g" :value="g">{{ g }}</option>
+                            </select>
+
+                            <!-- Filter Gender -->
+                            <select v-model="filterGender" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="">Gender</option>
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+
+                            <!-- Filter Status -->
+                            <select v-model="filterStatus" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="">Status Kehidupan</option>
+                                <option value="Masih Hidup">Masih Hidup</option>
+                                <option value="Wafat / Almarhum">Wafat / Almarhum</option>
+                            </select>
+
+                            <!-- Filter Usia -->
+                            <select v-model="filterUsia" class="px-3 py-2.5 bg-slate-50 border border-slate-200 rounded-2xl text-xs sm:text-sm font-semibold focus:outline-none focus:ring-2 focus:ring-emerald-500">
+                                <option value="">-- Semua Usia --</option>
+                                <option value="anak">Anak-anak (&lt; 12 thn)</option>
+                                <option value="remaja">Remaja (12 - 17 thn)</option>
+                                <option value="dewasa">Dewasa (18 - 59 thn)</option>
+                                <option value="lansia">Lansia (60+ thn)</option>
+                            </select>
+
+                            <!-- Reset Button -->
+                            <button @click="resetFilters" class="p-2.5 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-2xl text-xs font-bold" title="Reset Filter">
+                                <i class="fa-solid fa-rotate-left"></i>
+                            </button>
+
+                            <!-- View Mode Toggle (Table vs Cards) -->
+                            <div class="flex items-center bg-slate-100 p-1 rounded-2xl border border-slate-200 ml-auto md:ml-0">
+                                <button @click="viewMode = 'table'" :class="viewMode === 'table' ? 'bg-white shadow text-emerald-800' : 'text-slate-500'" class="p-2 rounded-xl text-xs font-bold transition">
+                                    <i class="fa-solid fa-table-list"></i>
+                                </button>
+                                <button @click="viewMode = 'cards'" :class="viewMode === 'cards' ? 'bg-white shadow text-emerald-800' : 'text-slate-500'" class="p-2 rounded-xl text-xs font-bold transition">
+                                    <i class="fa-solid fa-grip"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- VIEW 1: TABLE VIEW -->
+                    <div v-if="viewMode === 'table'" class="overflow-x-auto rounded-2xl border border-slate-200">
+                        <table class="w-full text-xs sm:text-sm text-left text-slate-600">
+                            <thead class="text-xs text-slate-700 uppercase bg-slate-100/80 border-b border-slate-200">
+                                <tr>
+                                    <th class="px-4 py-3.5">No</th>
+                                    <th class="px-4 py-3.5">Nama Anggota</th>
+                                    <th class="px-4 py-3.5">Keturunan</th>
+                                    <th class="px-4 py-3.5">Generasi</th>
+                                    <th class="px-4 py-3.5">Ortu / Pasangan</th>
+                                    <th class="px-4 py-3.5">Domisili / Lokasi Makam</th>
+                                    <th class="px-4 py-3.5">Status</th>
+                                    <th class="px-4 py-3.5 text-center">
+                                        Aksi 
+                                        <i v-if="!isAdmin" class="fa-solid fa-lock text-amber-500 ml-1" title="Akses Admin untuk Edit/Hapus"></i>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-slate-100">
+                                <tr v-for="(m, idx) in filteredMembers" :key="m.id" class="hover:bg-emerald-50/40 transition">
+                                    <td class="px-4 py-3 text-xs text-slate-400 font-mono">{{ idx + 1 }}</td>
+                                    <td class="px-4 py-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-7 h-7 rounded-full bg-slate-200 overflow-hidden shrink-0 border border-slate-300 flex items-center justify-center font-bold text-[10px]">
+                                                <img v-if="m.fotoUrl" :src="m.fotoUrl" @error="onImageError" class="w-full h-full object-cover">
+                                                <span v-else>{{ m.nama ? m.nama.charAt(0).toUpperCase() : '?' }}</span>
+                                            </div>
+                                            <div>
+                                                <div class="font-bold text-slate-900 flex items-center gap-1.5">
+                                                    <i :class="m.gender === 'Laki-laki' ? 'fa-mars text-blue-500' : 'fa-venus text-pink-500'" class="fa-solid text-xs"></i>
+                                                    {{ m.nama }}
+                                                    <span v-if="m.statusKehidupan === 'Wafat / Almarhum'" class="text-[10px] font-extrabold text-slate-500 italic bg-slate-200 px-1.5 py-0.5 rounded">(Alm.)</span>
+                                                </div>
+                                                <div class="text-[11px] text-slate-400" v-if="m.panggilan">Panggilan: {{ m.panggilan }}</div>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-0.5 rounded-md">
+                                            {{ m.keturunan }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3 text-xs text-slate-700 font-semibold">{{ m.generasi }}</td>
+                                    <td class="px-4 py-3 text-xs">
+                                        <div v-if="m.ortu"><strong>Ortu:</strong> {{ m.ortu }}</div>
+                                        <div v-if="m.pasangan" class="text-slate-500"><strong>Pasangan:</strong> {{ m.pasangan }}</div>
+                                        <div v-if="!m.ortu && !m.pasangan" class="text-slate-300">-</div>
+                                    </td>
+                                    <td class="px-4 py-3 text-xs">
+                                        <template v-if="m.statusKehidupan === 'Wafat / Almarhum'">
+                                            <div class="text-slate-700 font-semibold flex items-center gap-1">
+                                                <i class="fa-solid fa-place-of-worship text-slate-500 text-[11px]"></i>
+                                                <span>{{ m.tempatMakam || 'Lokasi Makam Belum Dicatat' }}</span>
+                                            </div>
+                                            <div v-if="m.tanggalWafat" class="text-[10px] text-slate-400">Wafat: {{ m.tanggalWafat }}</div>
+                                        </template>
+                                        <template v-else>
+                                            {{ m.alamat || '-' }}
+                                        </template>
+                                    </td>
+                                    <td class="px-4 py-3">
+                                        <span :class="m.statusKehidupan === 'Masih Hidup' ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-200 text-slate-700'"
+                                              class="text-[10px] font-black px-2.5 py-1 rounded-full uppercase tracking-wider inline-flex items-center gap-1">
+                                            <i v-if="m.statusKehidupan === 'Wafat / Almarhum'" class="fa-solid fa-ribbon text-slate-600"></i>
+                                            {{ m.statusKehidupan }}
+                                        </span>
+                                    </td>
+                                    <td class="px-4 py-3 text-center space-x-1 whitespace-nowrap">
+                                        <button @click="viewDetail(m)" class="p-1.5 text-emerald-700 hover:bg-emerald-100 rounded-lg transition" title="Lihat Detail">
+                                            <i class="fa-solid fa-eye"></i>
+                                        </button>
+
+                                        <!-- WhatsApp Quick Link -->
+                                        <a v-if="m.hp && m.statusKehidupan === 'Masih Hidup'" :href="getWaLink(m.hp)" target="_blank" class="p-1.5 text-green-600 hover:bg-green-100 rounded-lg transition inline-block" title="Hubungi via WhatsApp">
+                                            <i class="fa-brands fa-whatsapp"></i>
+                                        </a>
+
+                                        <template v-if="isAdmin">
+                                            <button @click="editMember(m)" class="p-1.5 text-amber-600 hover:bg-amber-100 rounded-lg transition" title="Edit Data">
+                                                <i class="fa-solid fa-pen-to-square"></i>
+                                            </button>
+                                            <button @click="promptDeleteMember(m)" class="p-1.5 text-red-600 hover:bg-red-100 rounded-lg transition" title="Hapus Data">
+                                                <i class="fa-solid fa-trash"></i>
+                                            </button>
+                                        </template>
+                                        <template v-else>
+                                            <button @click="openAdminModal('Akses Edit & Hapus memerlukan Hak Akses Admin')" 
+                                                    class="p-1.5 text-slate-300 hover:text-amber-600 hover:bg-amber-50 rounded-lg transition" 
+                                                    title="Login Admin untuk Edit/Hapus">
+                                                <i class="fa-solid fa-lock text-xs"></i>
+                                            </button>
+                                        </template>
+                                    </td>
+                                </tr>
+                                <tr v-if="filteredMembers.length === 0">
+                                    <td colspan="8" class="text-center py-12 text-slate-400">
+                                        <i class="fa-solid fa-folder-open text-4xl mb-3 block text-slate-300"></i>
+                                        Tidak ada data anggota keluarga yang cocok dengan kriteria pencarian.
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- VIEW 2: CARDS GRID VIEW -->
+                    <div v-if="viewMode === 'cards'" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                        <div v-for="m in filteredMembers" :key="m.id" class="bg-white border border-slate-200 hover:border-emerald-400 p-5 rounded-2xl shadow-xs hover:shadow-md transition space-y-3 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-2">
+                                    <span class="bg-emerald-100 text-emerald-800 text-xs font-black px-2.5 py-0.5 rounded-md">
+                                        {{ m.keturunan }}
+                                    </span>
+                                    <span :class="m.statusKehidupan === 'Masih Hidup' ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-200 text-slate-700'"
+                                          class="text-[10px] font-bold px-2 py-0.5 rounded-full uppercase flex items-center gap-1">
+                                        <i v-if="m.statusKehidupan === 'Wafat / Almarhum'" class="fa-solid fa-ribbon text-slate-500"></i>
+                                        {{ m.statusKehidupan }}
+                                    </span>
+                                </div>
+
+                                <div class="flex items-start gap-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-slate-200 overflow-hidden shrink-0 border border-slate-300 flex items-center justify-center font-bold text-sm">
+                                        <img v-if="m.fotoUrl" :src="m.fotoUrl" @error="onImageError" class="w-full h-full object-cover">
+                                        <span v-else>{{ m.nama ? m.nama.charAt(0).toUpperCase() : '?' }}</span>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-black text-slate-900 text-base leading-snug flex items-center gap-1.5">
+                                            <i :class="m.gender === 'Laki-laki' ? 'fa-mars text-blue-500' : 'fa-venus text-pink-500'" class="fa-solid text-xs"></i>
+                                            {{ m.nama }}
+                                            <span v-if="m.statusKehidupan === 'Wafat / Almarhum'" class="text-xs text-slate-500 font-normal italic">(Alm.)</span>
+                                        </h4>
+                                        <p v-if="m.panggilan" class="text-xs text-slate-400">Panggilan: {{ m.panggilan }}</p>
+                                    </div>
+                                </div>
+
+                                <div class="text-xs text-slate-600 mt-3 space-y-1 bg-slate-50 p-3 rounded-xl border border-slate-100">
+                                    <div><strong class="text-slate-700">Generasi:</strong> {{ m.generasi }}</div>
+                                    <div v-if="m.ortu"><strong class="text-slate-700">Orang Tua:</strong> {{ m.ortu }}</div>
+                                    <div v-if="m.pasangan"><strong class="text-slate-700">Pasangan:</strong> {{ m.pasangan }}</div>
+                                    
+                                    <template v-if="m.statusKehidupan === 'Wafat / Almarhum'">
+                                        <div v-if="m.tanggalWafat"><strong class="text-slate-700">Tgl Wafat:</strong> {{ m.tanggalWafat }}</div>
+                                        <div v-if="m.tempatMakam"><strong class="text-slate-700">Makam:</strong> {{ m.tempatMakam }}</div>
+                                    </template>
+                                    <template v-else>
+                                        <div v-if="m.alamat"><strong class="text-slate-700">Domisili:</strong> {{ m.alamat }}</div>
+                                    </template>
+                                </div>
+                            </div>
+
+                            <div class="pt-2 border-t border-slate-100 flex items-center justify-between">
+                                <a v-if="m.hp && m.statusKehidupan === 'Masih Hidup'" :href="getWaLink(m.hp)" target="_blank" class="text-xs font-bold text-green-600 hover:text-green-700 flex items-center gap-1">
+                                    <i class="fa-brands fa-whatsapp text-sm"></i> WhatsApp
+                                </a>
+                                <span v-else class="text-[11px] text-slate-400 italic">
+                                    {{ m.statusKehidupan === 'Wafat / Almarhum' ? 'Almarhum/ah' : 'Tanpa WA' }}
+                                </span>
+
+                                <div class="flex items-center gap-2">
+                                    <button @click="viewDetail(m)" class="px-3 py-1.5 bg-emerald-50 text-emerald-800 rounded-xl text-xs font-bold hover:bg-emerald-100">
+                                        Detail
+                                    </button>
+                                    <template v-if="isAdmin">
+                                        <button @click="editMember(m)" class="p-1.5 text-amber-600 hover:bg-amber-50 rounded-lg">
+                                            <i class="fa-solid fa-pen-to-square"></i>
+                                        </button>
+                                        <button @click="promptDeleteMember(m)" class="p-1.5 text-red-600 hover:bg-red-50 rounded-lg">
+                                            <i class="fa-solid fa-trash"></i>
+                                        </button>
+                                    </template>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div v-if="filteredMembers.length === 0" class="col-span-full text-center py-12 text-slate-400 bg-white rounded-2xl border border-slate-200">
+                            Tidak ada anggota keluarga ditemukan.
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 3: POHON SILSILAH PER KETURUNAN ================= -->
+            <div v-if="currentTab === 'tree'" class="space-y-6">
+                
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl font-black text-slate-900">Visual Pohon Silsilah Keluarga</h3>
+                            <p class="text-xs text-slate-500">Pilih pilar keturunan untuk menampilkan bagan silsilah</p>
+                        </div>
+
+                        <div class="flex items-center gap-2 w-full sm:w-auto">
+                            <select v-model="selectedTreeKeturunan" class="w-full sm:w-64 px-4 py-2.5 bg-emerald-900 text-amber-300 font-bold border border-emerald-700 rounded-2xl text-xs sm:text-sm focus:outline-none shadow-sm">
+                                <option v-for="t in keturunanList" :key="t" :value="t">KETURUNAN {{ t }}</option>
+                            </select>
+                            <button @click="triggerPrint" class="p-2.5 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-2xl text-xs font-bold shrink-0" title="Cetak Silsilah">
+                                <i class="fa-solid fa-print"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Header Pendiri Utama -->
+                    <div class="bg-pattern rounded-3xl p-6 text-white text-center shadow-lg mb-8 border-b-4 border-amber-400">
+                        <span class="text-amber-300 text-[10px] uppercase font-black tracking-widest bg-amber-500/20 px-3 py-1 rounded-full border border-amber-400/30">Leluhur Pendiri Utama (Almarhum)</span>
+                        <h2 class="text-2xl sm:text-3xl font-black mt-2 flex items-center justify-center gap-2">
+                            <span>H. ACENG BIN PUDIN & HJ. ENO BINTI ENTONG</span>
+                            <i class="fa-solid fa-ribbon text-amber-300 text-lg" title="Almarhum"></i>
+                        </h2>
+                        <div class="w-16 h-1 bg-amber-400 mx-auto my-3 rounded-full"></div>
+                        <p class="text-emerald-100 text-xs font-medium">Jalur Pilar Keturunan:</p>
+                        <span class="inline-block mt-2 bg-gradient-to-r from-amber-400 to-amber-500 text-slate-950 font-black text-base sm:text-lg px-5 py-1.5 rounded-2xl shadow">
+                            KETURUNAN {{ selectedTreeKeturunan }}
+                        </span>
+                    </div>
+
+                    <div class="space-y-8">
+                        <div v-for="gen in allGenList" :key="gen" class="border-l-4 border-emerald-600 pl-4 sm:pl-6 py-1">
+                            <h4 class="font-black text-emerald-900 text-base tracking-wide mb-4 flex items-center gap-2">
+                                <i class="fa-solid fa-diagram-project text-emerald-600"></i>
+                                {{ gen }} 
+                                <span class="bg-emerald-100 text-emerald-800 text-xs px-2.5 py-0.5 rounded-full font-extrabold">
+                                    {{ getMembersByKeturunanAndGen(selectedTreeKeturunan, gen).length }} Orang
+                                </span>
+                            </h4>
+
+                            <div v-if="getMembersByKeturunanAndGen(selectedTreeKeturunan, gen).length > 0" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                                <div v-for="item in getMembersByKeturunanAndGen(selectedTreeKeturunan, gen)" :key="item.id" 
+                                     @click="viewDetail(item)"
+                                     :class="item.statusKehidupan === 'Wafat / Almarhum' ? 'bg-slate-100 border-slate-300' : 'bg-slate-50/70 border-slate-200'"
+                                     class="p-4 rounded-2xl border hover:bg-emerald-50/80 hover:border-emerald-400 transition cursor-pointer shadow-2xs hover:shadow-md space-y-2">
+                                    
+                                    <div class="flex justify-between items-start gap-2">
+                                        <div class="flex items-center space-x-2.5">
+                                            <div :class="item.gender === 'Laki-laki' ? 'bg-blue-600 text-white' : 'bg-pink-600 text-white'" class="w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 shadow-xs overflow-hidden">
+                                                <img v-if="item.fotoUrl" :src="item.fotoUrl" @error="onImageError" class="w-full h-full object-cover">
+                                                <span v-else>{{ item.nama ? item.nama.charAt(0).toUpperCase() : '?' }}</span>
+                                            </div>
+                                            <div>
+                                                <h5 class="font-bold text-slate-900 text-sm leading-tight flex items-center gap-1">
+                                                    {{ item.nama }}
+                                                    <span v-if="item.statusKehidupan === 'Wafat / Almarhum'" class="text-[10px] text-slate-500 italic font-normal">(Alm.)</span>
+                                                </h5>
+                                                <p v-if="item.panggilan" class="text-[11px] text-slate-400">({{ item.panggilan }})</p>
+                                            </div>
+                                        </div>
+                                        <span :class="item.statusKehidupan === 'Masih Hidup' ? 'text-emerald-700 bg-emerald-100' : 'text-slate-700 bg-slate-200'" class="text-[9px] font-black px-2 py-0.5 rounded-full flex items-center gap-1">
+                                            <i v-if="item.statusKehidupan === 'Wafat / Almarhum'" class="fa-solid fa-ribbon text-slate-500"></i>
+                                            {{ item.statusKehidupan }}
+                                        </span>
+                                    </div>
+
+                                    <div class="text-xs text-slate-600 space-y-0.5 pt-2 border-t border-slate-200/60">
+                                        <div v-if="item.ortu"><strong>Ortu:</strong> {{ item.ortu }}</div>
+                                        <div v-if="item.pasangan"><strong>Pasangan:</strong> {{ item.pasangan }}</div>
+                                        
+                                        <template v-if="item.statusKehidupan === 'Wafat / Almarhum'">
+                                            <div v-if="item.tempatMakam" class="text-slate-600"><i class="fa-solid fa-place-of-worship mr-1 text-slate-400"></i> Makam: {{ item.tempatMakam }}</div>
+                                        </template>
+                                        <template v-else>
+                                            <div v-if="item.hp" class="text-emerald-700 font-semibold"><i class="fa-brands fa-whatsapp mr-1"></i> {{ item.hp }}</div>
+                                        </template>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div v-else class="text-xs text-slate-400 italic bg-slate-50 p-4 rounded-xl border border-dashed border-slate-200">
+                                Belum ada data anggota keluarga terdaftar untuk {{ gen }} di pilar Keturunan {{ selectedTreeKeturunan }}.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 4: AGENDA ULTAH & HAUL ALMARHUM ================= -->
+            <div v-if="currentTab === 'agenda'" class="space-y-6">
+                
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 mb-6">
+                        <div>
+                            <h3 class="text-xl font-black text-slate-900">Agenda Ulang Tahun & Haul Almarhum</h3>
+                            <p class="text-xs text-slate-500">Jadwal ulang tahun keluarga dan peringatan haul wafat leluhur/almarhum</p>
+                        </div>
+                        <span class="bg-amber-100 text-amber-900 text-xs font-bold px-3 py-1 rounded-full">
+                            Bulan Ini & Mendatang
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Card 1: Ulang Tahun Mendatang -->
+                        <div class="bg-amber-50/60 border border-amber-200 p-5 rounded-2xl space-y-4">
+                            <div class="flex items-center justify-between border-b border-amber-200/80 pb-3">
+                                <h4 class="font-black text-amber-950 text-sm uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-cake-candles text-amber-600"></i>
+                                    Ulang Tahun Anggota Keluarga
+                                </h4>
+                                <span class="bg-amber-500 text-slate-950 text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                    {{ upcomingBirthdays.length }} Jiwa
+                                </span>
+                            </div>
+
+                            <div v-if="upcomingBirthdays.length > 0" class="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+                                <div v-for="b in upcomingBirthdays" :key="b.id" class="bg-white p-3.5 rounded-xl border border-amber-200 shadow-2xs flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-sm shrink-0">
+                                            {{ b.day }}
+                                        </div>
+                                        <div>
+                                            <h5 class="font-bold text-slate-900 text-sm">{{ b.nama }}</h5>
+                                            <p class="text-xs text-slate-500">{{ b.keturunan }} • {{ b.generasi }}</p>
+                                            <p class="text-[11px] text-amber-700 font-semibold"><i class="fa-solid fa-gift mr-1"></i> {{ b.tanggalFormatted }}</p>
+                                        </div>
+                                    </div>
+
+                                    <a v-if="b.hp" :href="getBirthdayWaMsg(b)" target="_blank" class="px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-xs">
+                                        <i class="fa-brands fa-whatsapp"></i> Ucapkan
+                                    </a>
+                                </div>
+                            </div>
+
+                            <div v-else class="text-center py-8 text-slate-400 text-xs italic bg-white rounded-xl border border-slate-200">
+                                Belum ada catatan ulang tahun di bulan ini atau tanggal lahir belum diisi.
+                            </div>
+                        </div>
+
+                        <!-- Card 2: Peringatan Haul Almarhum -->
+                        <div class="bg-slate-100/80 border border-slate-300 p-5 rounded-2xl space-y-4">
+                            <div class="flex items-center justify-between border-b border-slate-300/80 pb-3">
+                                <h4 class="font-black text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+                                    <i class="fa-solid fa-ribbon text-slate-600"></i>
+                                    Peringatan Haul Almarhum/ah
+                                </h4>
+                                <span class="bg-slate-800 text-white text-xs font-extrabold px-2.5 py-0.5 rounded-full">
+                                    {{ upcomingHauls.length }} Almarhum
+                                </span>
+                            </div>
+
+                            <div v-if="upcomingHauls.length > 0" class="space-y-3 max-h-[500px] overflow-y-auto pr-1">
+                                <div v-for="h in upcomingHauls" :key="h.id" class="bg-white p-3.5 rounded-xl border border-slate-300 shadow-2xs flex items-center justify-between">
+                                    <div class="flex items-center gap-3">
+                                        <div class="w-10 h-10 rounded-full bg-slate-200 text-slate-700 flex items-center justify-center font-bold text-xs shrink-0">
+                                            <i class="fa-solid fa-place-of-worship"></i>
+                                        </div>
+                                        <div>
+                                            <h5 class="font-bold text-slate-900 text-sm">Alm. {{ h.nama }}</h5>
+                                            <p class="text-xs text-slate-500">{{ h.keturunan }} • Makam: {{ h.tempatMakam || 'Belum dicatat' }}</p>
+                                            <p class="text-[11px] text-slate-600 font-semibold"><i class="fa-solid fa-calendar mr-1"></i> Wafat: {{ h.tanggalWafat || '-' }}</p>
+                                        </div>
+                                    </div>
+
+                                    <button @click="copyYasinanNotice(h)" class="px-3 py-1.5 bg-slate-800 hover:bg-slate-900 text-amber-300 rounded-xl text-xs font-bold transition flex items-center gap-1 shadow-xs">
+                                        <i class="fa-solid fa-copy"></i> Copy Teks Doa
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div v-else class="text-center py-8 text-slate-400 text-xs italic bg-white rounded-xl border border-slate-200">
+                                Belum ada riwayat tanggal wafat yang dicatat untuk haul bulan ini.
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 5: PAPAN PENGUMUMAN & AGENDA KELUARGA ================= -->
+            <div v-if="currentTab === 'announcements'" class="space-y-6">
+                
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-6">
+                        <div>
+                            <h3 class="text-xl font-black text-slate-900">Papan Pengumuman & Agenda Silaturahmi</h3>
+                            <p class="text-xs text-slate-500">Kabar berita arisan, undangan pernikahan, syukuran, dan berita duka keluarga</p>
+                        </div>
+
+                        <button v-if="isAdmin" @click="openAnnouncementModal" class="px-4 py-2.5 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-2xl text-xs font-bold transition flex items-center gap-2 shadow">
+                            <i class="fa-solid fa-bullhorn"></i> Buat Pengumuman Baru
+                        </button>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div v-for="ann in announcements" :key="ann.id" class="bg-slate-50 p-5 rounded-2xl border border-slate-200 hover:border-emerald-400 transition space-y-3">
+                            <div class="flex items-center justify-between gap-2 border-b border-slate-200 pb-2">
+                                <div class="flex items-center gap-2">
+                                    <span :class="getAnnBadgeClass(ann.category)" class="text-[10px] font-black px-2.5 py-0.5 rounded-full uppercase">
+                                        {{ ann.category }}
+                                    </span>
+                                    <h4 class="font-black text-slate-900 text-base">{{ ann.title }}</h4>
+                                </div>
+                                <span class="text-xs text-slate-400"><i class="fa-solid fa-clock mr-1"></i> {{ ann.date }}</span>
+                            </div>
+
+                            <p class="text-xs text-slate-700 leading-relaxed whitespace-pre-line">{{ ann.content }}</p>
+
+                            <div v-if="ann.location || ann.contact" class="bg-white p-3 rounded-xl border border-slate-200/80 text-xs flex flex-wrap gap-4 text-slate-600">
+                                <div v-if="ann.location"><i class="fa-solid fa-location-dot text-emerald-600 mr-1"></i> Lokasi: <strong>{{ ann.location }}</strong></div>
+                                <div v-if="ann.contact"><i class="fa-solid fa-phone text-emerald-600 mr-1"></i> Kontak: <strong>{{ ann.contact }}</strong></div>
+                            </div>
+
+                            <div v-if="isAdmin" class="pt-2 flex justify-end gap-2">
+                                <button @click="deleteAnnouncement(ann.id)" class="text-xs font-bold text-red-600 hover:bg-red-50 px-2.5 py-1 rounded-lg">
+                                    <i class="fa-solid fa-trash mr-1"></i> Hapus Pengumuman
+                                </button>
+                            </div>
+                        </div>
+
+                        <div v-if="announcements.length === 0" class="text-center py-12 text-slate-400">
+                            <i class="fa-solid fa-bullhorn text-4xl mb-3 text-slate-300 block"></i>
+                            Belum ada pengumuman keluarga terbaru.
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- ================= TAB 6: DEMOGRAFIS & ANALISIS ================= -->
+            <div v-if="currentTab === 'stats'" class="space-y-6">
+                
+                <div class="bg-white p-6 rounded-3xl shadow-sm border border-slate-200/80">
+                    <div class="mb-6">
+                        <h3 class="text-xl font-black text-slate-900">Demografi & Distribusi Keluarga</h3>
+                        <p class="text-xs text-slate-500">Ringkasan statistik data keluarga Bani Haji Aceng Bin Pudin</p>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Breakdown per Generasi -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                            <h4 class="font-black text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-layer-group text-emerald-600"></i> Distribusi Generasi
+                            </h4>
+                            <div class="space-y-3">
+                                <div v-for="g in allGenList" :key="g" class="space-y-1">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700">
+                                        <span>{{ g }}</span>
+                                        <span>{{ countByGen(g) }} Jiwa ({{ getPercentage(countByGen(g)) }}%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                        <div class="bg-emerald-600 h-full rounded-full transition-all duration-500" :style="{ width: getPercentage(countByGen(g)) + '%' }"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Breakdown per Gender & Status -->
+                        <div class="bg-slate-50 p-5 rounded-2xl border border-slate-200 space-y-4">
+                            <h4 class="font-black text-slate-800 text-sm uppercase tracking-wider flex items-center gap-2">
+                                <i class="fa-solid fa-chart-pie text-emerald-600"></i> Gender & Status Kehidupan
+                            </h4>
+                            
+                            <div class="space-y-3">
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700">
+                                        <span class="text-blue-600"><i class="fa-solid fa-mars"></i> Laki-Laki</span>
+                                        <span>{{ countGender('Laki-laki') }} Jiwa ({{ getPercentage(countGender('Laki-laki')) }}%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                        <div class="bg-blue-600 h-full rounded-full" :style="{ width: getPercentage(countGender('Laki-laki')) + '%' }"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700">
+                                        <span class="text-pink-600"><i class="fa-solid fa-venus"></i> Perempuan</span>
+                                        <span>{{ countGender('Perempuan') }} Jiwa ({{ getPercentage(countGender('Perempuan')) }}%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                        <div class="bg-pink-600 h-full rounded-full" :style="{ width: getPercentage(countGender('Perempuan')) + '%' }"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1 pt-2 border-t border-slate-200">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700">
+                                        <span class="text-emerald-700"><i class="fa-solid fa-heart-pulse"></i> Masih Hidup</span>
+                                        <span>{{ countStatus('Masih Hidup') }} Jiwa ({{ getPercentage(countStatus('Masih Hidup')) }}%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                        <div class="bg-emerald-500 h-full rounded-full" :style="{ width: getPercentage(countStatus('Masih Hidup')) + '%' }"></div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1">
+                                    <div class="flex justify-between text-xs font-bold text-slate-700">
+                                        <span class="text-slate-600"><i class="fa-solid fa-ribbon"></i> Wafat / Almarhum</span>
+                                        <span>{{ countStatus('Wafat / Almarhum') }} Jiwa ({{ getPercentage(countStatus('Wafat / Almarhum')) }}%)</span>
+                                    </div>
+                                    <div class="w-full bg-slate-200 h-2.5 rounded-full overflow-hidden">
+                                        <div class="bg-slate-600 h-full rounded-full" :style="{ width: getPercentage(countStatus('Wafat / Almarhum')) + '%' }"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </main>
+
+        <!-- MODAL 1: FORM TAMBAH / EDIT DATA ANGGOTA KELUARGA -->
+        <div v-if="showFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm overflow-y-auto">
+            <div class="bg-white w-full max-w-2xl rounded-3xl shadow-2xl overflow-hidden my-8 transform transition-all border border-slate-100">
+                
+                <!-- Modal Header -->
+                <div class="bg-pattern text-white p-5 border-b-4 border-amber-400 flex justify-between items-center">
+                    <div>
+                        <span class="text-[10px] text-amber-300 font-extrabold uppercase tracking-widest">Formulir Silsilah</span>
+                        <h3 class="text-lg font-bold">
+                            {{ isEdit ? 'Edit Data Anggota Keluarga' : 'Tambah Anggota Keluarga Baru' }}
+                        </h3>
+                    </div>
+                    <button @click="closeFormModal" class="text-slate-300 hover:text-white text-xl">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Form Body -->
+                <form @submit.prevent="saveMember" class="p-6 space-y-4 max-h-[75vh] overflow-y-auto">
+                    
+                    <!-- KETURUNAN HAJI ACENG -->
+                    <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-200">
+                        <label class="block text-xs font-black text-emerald-900 uppercase tracking-wide mb-1">
+                            <i class="fa-solid fa-diagram-nested text-emerald-700 mr-1"></i>
+                            Pilar Keturunan H. Aceng <span class="text-red-500">*</span>
+                        </label>
+                        <select v-model="formData.keturunan" required class="w-full p-3 bg-white border border-emerald-300 rounded-xl text-sm font-bold text-slate-800 focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <option value="" disabled>-- Pilih Jalur Keturunan --</option>
+                            <option v-for="k in keturunanList" :key="k" :value="k">
+                                {{ k }}
+                            </option>
+                        </select>
+                        <p class="text-[11px] text-emerald-700 mt-1">Pilih salah satu dari 10 jalur pilar utama keluarga H. Aceng.</p>
+                    </div>
+
+                    <!-- Nama Lengkap & Panggilan -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div class="sm:col-span-2">
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Lengkap <span class="text-red-500">*</span></label>
+                            <input v-model="formData.nama" type="text" required placeholder="Contoh: Ahmad Subagja" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Panggilan</label>
+                            <input v-model="formData.panggilan" type="text" placeholder="Contoh: Ahmad" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- URL Foto Profil -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">URL Foto Profil (Opsional)</label>
+                        <input v-model="formData.fotoUrl" type="url" placeholder="https://domain.com/foto.jpg" 
+                               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        <p class="text-[10px] text-slate-400 mt-0.5">Tautan tautan foto terbuka dari internet / Google Drive link gambar.</p>
+                    </div>
+
+                    <!-- Generasi & Gender -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Status Generasi / Tingkat Keturunan <span class="text-red-500">*</span></label>
+                            <select v-model="selectedGenerasiOption" @change="handleGenerasiOptionChange" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="" disabled>-- Pilih Generasi --</option>
+                                <option v-for="g in genList" :key="g" :value="g">{{ g }}</option>
+                                <option value="Lainnya">Lainnya (Input Manual)</option>
+                            </select>
+                            <div v-if="selectedGenerasiOption === 'Lainnya'" class="mt-2">
+                                <input v-model="formData.generasi" type="text" required placeholder="Ketik status generasi/keturunan manual..." 
+                                       class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Jenis Kelamin <span class="text-red-500">*</span></label>
+                            <select v-model="formData.gender" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="Laki-laki">Laki-laki</option>
+                                <option value="Perempuan">Perempuan</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Status Kehidupan & TTL -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Status Kehidupan <span class="text-red-500">*</span></label>
+                            <select v-model="formData.statusKehidupan" required class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                                <option value="Masih Hidup">Masih Hidup</option>
+                                <option value="Wafat / Almarhum">Wafat / Almarhum</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tempat Lahir</label>
+                            <input v-model="formData.tempatLahir" type="text" placeholder="Contoh: Garut" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal Lahir</label>
+                            <input v-model="formData.tanggalLahir" type="date" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- INFORMASI KHUSUS JIKA WAFAT / ALMARHUM -->
+                    <div v-if="formData.statusKehidupan === 'Wafat / Almarhum'" class="p-4 bg-slate-100 rounded-2xl border border-slate-300 space-y-3">
+                        <div class="flex items-center gap-2 text-slate-800 font-bold text-xs border-b border-slate-200 pb-2">
+                            <i class="fa-solid fa-ribbon text-slate-600"></i>
+                            <span>Informasi Penghormatan Almarhum / Almarhumah</span>
+                        </div>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Tanggal / Tahun Wafat</label>
+                                <input v-model="formData.tanggalWafat" type="text" placeholder="Contoh: 12 Januari 2015 / Tahun 2015" 
+                                       class="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Pemakaman / Makam</label>
+                                <input v-model="formData.tempatMakam" type="text" placeholder="Contoh: TPU Rancabango, Garut" 
+                                       class="w-full p-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Orang Tua & Pasangan -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Orang Tua (Ayah / Ibu)</label>
+                            <input v-model="formData.ortu" type="text" placeholder="Contoh: H. Mohammad (Ayah)" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nama Suami / Istri (Pasangan)</label>
+                            <input v-model="formData.pasangan" type="text" placeholder="Contoh: Hj. Siti Aminah" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- WA & Pekerjaan -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Nomor WhatsApp / HP</label>
+                            <input v-model="formData.hp" type="text" placeholder="Contoh: 08123456789" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Pekerjaan / Profesi</label>
+                            <input v-model="formData.pekerjaan" type="text" placeholder="Contoh: Wiraswasta / PNS" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Alamat Domisili -->
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Alamat Domisili Terakhir</label>
+                        <textarea v-model="formData.alamat" rows="2" placeholder="Alamat domisili, Kota / Kabupaten" 
+                                  class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none"></textarea>
+                    </div>
+
+                    <!-- Modal Actions -->
+                    <div class="pt-4 flex justify-end gap-3 border-t border-slate-100">
+                        <button type="button" @click="closeFormModal" class="px-4 py-2.5 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100 transition">
+                            Batal
+                        </button>
+                        <button type="submit" :disabled="isSaving" class="px-5 py-2.5 rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs font-bold shadow-md transition flex items-center gap-2">
+                            <i v-if="isSaving" class="fa-solid fa-spinner fa-spin"></i>
+                            <i v-else class="fa-solid fa-floppy-disk"></i>
+                            <span>{{ isSaving ? 'Menyimpan...' : 'Simpan Data Keluarga' }}</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL 2: DETAIL PROFILE MEMBER -->
+        <div v-if="selectedDetail" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-100 animate-scale-up">
+                <div class="bg-pattern text-white p-6 border-b-4 border-amber-400 relative flex items-center gap-4">
+                    <button @click="selectedDetail = null" class="absolute top-4 right-4 text-slate-300 hover:text-white text-xl">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                    <div class="w-16 h-16 rounded-2xl bg-amber-400 text-slate-900 overflow-hidden shrink-0 border-2 border-amber-300 flex items-center justify-center font-black text-2xl shadow-md">
+                        <img v-if="selectedDetail.fotoUrl" :src="selectedDetail.fotoUrl" @error="onImageError" class="w-full h-full object-cover">
+                        <span v-else>{{ selectedDetail.nama ? selectedDetail.nama.charAt(0).toUpperCase() : '?' }}</span>
+                    </div>
+                    <div>
+                        <span class="inline-block bg-amber-400 text-slate-950 text-xs font-black px-3 py-0.5 rounded-full mb-1">
+                            KETURUNAN {{ selectedDetail.keturunan }}
+                        </span>
+                        <h3 class="text-xl font-black flex items-center gap-2">
+                            <span>{{ selectedDetail.nama }}</span>
+                            <span v-if="selectedDetail.statusKehidupan === 'Wafat / Almarhum'" class="text-xs font-extrabold text-amber-300 italic bg-amber-500/20 px-2.5 py-0.5 rounded-full border border-amber-400/30">
+                                (Alm.)
+                            </span>
+                        </h3>
+                        <p class="text-xs text-emerald-100" v-if="selectedDetail.panggilan">Nama Panggilan: {{ selectedDetail.panggilan }}</p>
+                    </div>
+                </div>
+
+                <div class="p-6 space-y-3 text-sm">
+                    <div class="grid grid-cols-2 gap-2 text-xs border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-slate-400 block">Generasi:</span>
+                            <strong class="text-slate-800">{{ selectedDetail.generasi }}</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Jenis Kelamin:</span>
+                            <strong class="text-slate-800">{{ selectedDetail.gender }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-2 text-xs border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-slate-400 block">Status Kehidupan:</span>
+                            <span :class="selectedDetail.statusKehidupan === 'Masih Hidup' ? 'text-emerald-700' : 'text-slate-700'" class="font-bold flex items-center gap-1">
+                                <i v-if="selectedDetail.statusKehidupan === 'Wafat / Almarhum'" class="fa-solid fa-ribbon text-slate-500"></i>
+                                {{ selectedDetail.statusKehidupan }}
+                            </span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Tempat, Tgl Lahir:</span>
+                            <strong class="text-slate-800">
+                                {{ getFormattedTTL(selectedDetail) }}
+                            </strong>
+                        </div>
+                    </div>
+
+                    <!-- BLOK INFORMASI KHUSUS JIKA ALMARHUM / WAFAT -->
+                    <div v-if="selectedDetail.statusKehidupan === 'Wafat / Almarhum'" class="bg-slate-50 p-3 rounded-2xl border border-slate-200 text-xs space-y-1">
+                        <div>
+                            <span class="text-slate-500 font-bold block">Tanggal / Tahun Wafat:</span>
+                            <strong class="text-slate-800">{{ selectedDetail.tanggalWafat || 'Tidak ada catatan tanggal' }}</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-500 font-bold block">Lokasi Pemakaman / Makam:</span>
+                            <strong class="text-slate-800">{{ selectedDetail.tempatMakam || 'Tidak ada catatan lokasi makam' }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="text-xs space-y-2 border-b border-slate-100 pb-3">
+                        <div>
+                            <span class="text-slate-400 block">Orang Tua (Ayah/Ibu):</span>
+                            <strong class="text-slate-800">{{ selectedDetail.ortu || '-' }}</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Pasangan (Suami/Istri):</span>
+                            <strong class="text-slate-800">{{ selectedDetail.pasangan || '-' }}</strong>
+                        </div>
+                    </div>
+
+                    <div class="text-xs space-y-2">
+                        <div v-if="selectedDetail.statusKehidupan === 'Masih Hidup'">
+                            <span class="text-slate-400 block">Kontak WhatsApp:</span>
+                            <a v-if="selectedDetail.hp" :href="getWaLink(selectedDetail.hp)" target="_blank" class="text-green-600 font-bold hover:underline flex items-center gap-1">
+                                <i class="fa-brands fa-whatsapp text-sm"></i> {{ selectedDetail.hp }}
+                            </a>
+                            <span v-else class="text-slate-500">-</span>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Pekerjaan / Profesi:</span>
+                            <strong class="text-slate-800">{{ selectedDetail.pekerjaan || '-' }}</strong>
+                        </div>
+                        <div>
+                            <span class="text-slate-400 block">Alamat Domisili Terakhir:</span>
+                            <strong class="text-slate-800">{{ selectedDetail.alamat || '-' }}</strong>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-slate-50 px-6 py-4 border-t border-slate-100 flex justify-between items-center">
+                    <template v-if="isAdmin">
+                        <button @click="editMember(selectedDetail); selectedDetail = null;" class="px-3 py-2 bg-amber-500 hover:bg-amber-600 text-slate-950 rounded-xl text-xs font-bold transition flex items-center gap-1.5">
+                            <i class="fa-solid fa-pen-to-square"></i> Edit Data Ini
+                        </button>
+                    </template>
+                    <template v-else>
+                        <span class="text-[11px] text-slate-400 italic">Opsi Edit & Hapus hanya untuk Admin</span>
+                    </template>
+                    <button @click="selectedDetail = null" class="px-4 py-2 bg-slate-200 hover:bg-slate-300 text-slate-700 rounded-xl text-xs font-bold">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 3: CONFIRM DELETE -->
+        <div v-if="deleteCandidate" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-sm rounded-3xl shadow-2xl p-6 text-center space-y-4">
+                <div class="w-12 h-12 bg-red-100 text-red-600 rounded-2xl flex items-center justify-center mx-auto text-xl">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-slate-800 text-lg">Hapus Anggota Keluarga?</h3>
+                    <p class="text-xs text-slate-500 mt-1">
+                        Apakah Anda yakin ingin menghapus <strong>{{ deleteCandidate.nama }}</strong>?
+                        <span v-if="apiUrl" class="text-red-600 block mt-1">Data juga akan terhapus dari Google Sheet.</span>
+                    </p>
+                </div>
+                <div class="flex justify-center gap-3 pt-2">
+                    <button @click="deleteCandidate = null" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                        Batal
+                    </button>
+                    <button @click="confirmDeleteMember" class="px-5 py-2 rounded-xl bg-red-600 hover:bg-red-700 text-white text-xs font-bold shadow">
+                        Ya, Hapus
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- MODAL 4: LOGIN ADMIN -->
+        <div v-if="showAdminModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                <div class="bg-pattern text-white p-5 border-b-4 border-amber-400 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-shield-halved text-amber-400 text-lg"></i>
+                        <h3 class="text-lg font-bold">Otentikasi Admin</h3>
+                    </div>
+                    <button @click="showAdminModal = false" class="text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                
+                <form @submit.prevent="loginAdmin" class="p-6 space-y-4">
+                    <p class="text-xs text-slate-600 leading-relaxed">
+                        {{ adminModalNotice || 'Masukkan kata sandi Admin untuk membuka otorisasi edit dan hapus data.' }}
+                    </p>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Admin</label>
+                        <div class="relative">
+                            <input v-model="adminPasswordInput" :type="showAdminPassword ? 'text' : 'password'" placeholder="Masukkan kata sandi..." required 
+                                   class="w-full p-2.5 pr-10 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                            <button type="button" @click="showAdminPassword = !showAdminPassword" class="absolute right-3 top-3 text-slate-400 hover:text-slate-600 text-xs">
+                                <i :class="showAdminPassword ? 'fa-eye-slash' : 'fa-eye'" class="fa-solid"></i>
+                            </button>
+                        </div>
+                        <p v-if="adminError" class="text-xs text-red-500 font-bold mt-1">Kata sandi salah! Silakan coba lagi.</p>
+                        <p class="text-[11px] text-slate-400 mt-1">Sandi default: <strong class="text-slate-600">admin</strong></p>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" @click="showAdminModal = false" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-5 py-2 font-bold rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs shadow">
+                            <i class="fa-solid fa-right-to-bracket mr-1"></i> Masuk Admin
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL 5: CHANGE PASSWORD ADMIN -->
+        <div v-if="showChangePasswordModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-md rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                <div class="bg-pattern text-white p-5 border-b-4 border-amber-400 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-key text-amber-400 text-lg"></i>
+                        <h3 class="text-lg font-bold">Ubah Kata Sandi Admin</h3>
+                    </div>
+                    <button @click="closeChangePasswordModal" class="text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+                
+                <form @submit.prevent="changeAdminPassword" class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Saat Ini <span class="text-red-500">*</span></label>
+                        <input v-model="changePwForm.oldPassword" type="password" required placeholder="Kata sandi lama" 
+                               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kata Sandi Baru <span class="text-red-500">*</span></label>
+                        <input v-model="changePwForm.newPassword" type="password" required placeholder="Minimal 4 karakter" 
+                               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Konfirmasi Kata Sandi Baru <span class="text-red-500">*</span></label>
+                        <input v-model="changePwForm.confirmPassword" type="password" required placeholder="Ulangi kata sandi baru" 
+                               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500 focus:outline-none">
+                    </div>
+
+                    <p v-if="changePwError" class="text-xs text-red-500 font-bold bg-red-50 p-2.5 rounded-xl border border-red-200">
+                        {{ changePwError }}
+                    </p>
+
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" @click="closeChangePasswordModal" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-5 py-2 font-bold rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs shadow">
+                            Simpan Kata Sandi
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- MODAL 6: MODAL TAMBAH PENGUMUMAN -->
+        <div v-if="showAnnouncementModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/70 backdrop-blur-sm">
+            <div class="bg-white w-full max-w-lg rounded-3xl shadow-2xl overflow-hidden border border-slate-100">
+                <div class="bg-pattern text-white p-5 border-b-4 border-amber-400 flex justify-between items-center">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-bullhorn text-amber-400 text-lg"></i>
+                        <h3 class="text-lg font-bold">Buat Pengumuman Keluarga</h3>
+                    </div>
+                    <button @click="showAnnouncementModal = false" class="text-slate-300 hover:text-white">
+                        <i class="fa-solid fa-xmark text-lg"></i>
+                    </button>
+                </div>
+
+                <form @submit.prevent="saveAnnouncement" class="p-6 space-y-4">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Kategori Pengumuman (Manual Input)</label>
+                        <input v-model="annForm.category" type="text" required placeholder="Contoh: Arisan, Syukuran, Berita Duka, Info Silsilah, dll." 
+                               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Judul Pengumuman</label>
+                        <input v-model="annForm.title" type="text" required placeholder="Contoh: Undangan Arisan Rutin Bulanan" 
+                               class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1">Isi Pesan / Pengumuman</label>
+                        <textarea v-model="annForm.content" rows="3" required placeholder="Tuliskan rincian acara, agenda, atau informasi..." 
+                                  class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500"></textarea>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Lokasi Acara (Opsional)</label>
+                            <input v-model="annForm.location" type="text" placeholder="Rumah Bpk. Ahmad, Garut" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1">Kontak Person (Opsional)</label>
+                            <input v-model="annForm.contact" type="text" placeholder="08123456789 (Ahmad)" 
+                                   class="w-full p-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:ring-2 focus:ring-emerald-500">
+                        </div>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-2">
+                        <button type="button" @click="showAnnouncementModal = false" class="px-4 py-2 rounded-xl border border-slate-200 text-xs font-bold text-slate-600 hover:bg-slate-100">
+                            Batal
+                        </button>
+                        <button type="submit" class="px-5 py-2 font-bold rounded-xl bg-emerald-800 hover:bg-emerald-900 text-white text-xs shadow">
+                            Publikasikan Pengumuman
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div v-if="toast.show" class="fixed bottom-6 right-6 z-50 bg-emerald-950 text-amber-300 border border-amber-400/60 px-5 py-3.5 rounded-2xl shadow-2xl flex items-center gap-3 animate-bounce">
+            <i class="fa-solid fa-circle-check text-amber-400 text-lg"></i>
+            <span class="text-xs font-bold">{{ toast.message }}</span>
+        </div>
+
+    </div>
+
+    <script>
+        // Masukkan URL Google Apps Script Web App Anda di bawah ini jika ingin terhubung ke Google Sheet secara otomatis
+        const DEFAULT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzdsj7dH8DFRcMMNR9Jwh8yB3cDK9CUlzuCilGRKXAz2lvldT7tFupDjqtZdUpqC6m5/exec';
+
+        const { createApp } = Vue;
+
+        createApp({
+            data() {
+                return {
+                    currentTab: 'dashboard',
+                    viewMode: 'table', // 'table' or 'cards'
+                    mobileMenuOpen: false,
+                    apiUrl: DEFAULT_WEB_APP_URL,
+
+                    // 10 Jalur Pilar Keturunan Utama
+                    keturunanList: [
+                        'NORE',
+                        'ACIH',
+                        'JAUHARI',
+                        'H.NOIT',
+                        'HJ.NAPSIAH',
+                        'SIAM',
+                        'HJ.MAWAR',
+                        'ROMAH',
+                        'HJ.ENJEN',
+                        'H.JUMHARI'
+                    ],
+
+                    // Levels Generasi
+                    genList: [
+                        'Generasi 1 (Anak)',
+                        'Generasi 2 (Cucu)',
+                        'Generasi 3 (Cicit)',
+                        'Generasi 4 (Piut)',
+                        'Generasi 5 (Canggah)',
+                        'Pasangan / Menantu'
+                    ],
+                    selectedGenerasiOption: '',
+
+                    members: [],
+                    searchQuery: '',
+                    filterKeturunan: '',
+                    filterGenerasi: '',
+                    filterGender: '',
+                    filterStatus: '',
+                    filterUsia: '',
+
+                    selectedTreeKeturunan: 'NORE',
+                    selectedDetail: null,
+
+                    // Form Modal State
+                    showFormModal: false,
+                    isEdit: false,
+                    isSaving: false,
+                    formData: {
+                        id: null,
+                        keturunan: '',
+                        nama: '',
+                        panggilan: '',
+                        fotoUrl: '',
+                        generasi: '',
+                        gender: 'Laki-laki',
+                        statusKehidupan: 'Masih Hidup',
+                        tempatLahir: '',
+                        tanggalLahir: '',
+                        tanggalWafat: '',
+                        tempatMakam: '',
+                        ortu: '',
+                        pasangan: '',
+                        hp: '',
+                        pekerjaan: '',
+                        alamat: ''
+                    },
+
+                    deleteCandidate: null,
+
+                    // Admin Access Security
+                    isAdmin: false,
+                    showAdminModal: false,
+                    adminModalNotice: '',
+                    adminPasswordInput: '',
+                    showAdminPassword: false,
+                    adminError: false,
+                    adminPasswordStored: 'admin',
+
+                    // Change Password Modal
+                    showChangePasswordModal: false,
+                    changePwForm: {
+                        oldPassword: '',
+                        newPassword: '',
+                        confirmPassword: ''
+                    },
+                    changePwError: '',
+
+                    // Announcements
+                    showAnnouncementModal: false,
+                    annForm: {
+                        category: '',
+                        title: '',
+                        content: '',
+                        location: '',
+                        contact: ''
+                    },
+                    announcements: [
+                        {
+                            id: 1,
+                            category: 'Arisan / Pertemuan',
+                            title: 'Silaturahmi & Arisan Keluarga Besar Bani H. Aceng',
+                            content: 'Diundang kepada seluruh sanak keluarga Bani H. Aceng Bin Pudin untuk menghadiri acara silaturahmi tahunan dan pembukaan arisan keluarga.',
+                            location: 'Kediaman Keturunan 1, Garut',
+                            contact: '08123456789',
+                            date: '28 Sep 2026'
+                        }
+                    ],
+
+                    // Google Apps Script API Integration
+                    apiUrlInput: '',
+                    isLoadingData: false,
+
+                    // Toast
+                    toast: {
+                        show: false,
+                        message: ''
+                    }
+                }
+            },
+
+            computed: {
+                allGenList() {
+                    const set = new Set(this.genList);
+                    this.members.forEach(m => {
+                        if (m.generasi) set.add(m.generasi);
+                    });
+                    return Array.from(set);
+                },
+
+                filteredMembers() {
+                    return this.members.filter(m => {
+                        const q = this.searchQuery.toLowerCase();
+                        const matchQuery = !q || 
+                            (m.nama && m.nama.toLowerCase().includes(q)) ||
+                            (m.panggilan && m.panggilan.toLowerCase().includes(q)) ||
+                            (m.ortu && m.ortu.toLowerCase().includes(q)) ||
+                            (m.alamat && m.alamat.toLowerCase().includes(q)) ||
+                            (m.tempatMakam && m.tempatMakam.toLowerCase().includes(q)) ||
+                            (m.pekerjaan && m.pekerjaan.toLowerCase().includes(q));
+
+                        const matchKeturunan = !this.filterKeturunan || m.keturunan === this.filterKeturunan;
+                        const matchGenerasi = !this.filterGenerasi || m.generasi === this.filterGenerasi;
+                        const matchGender = !this.filterGender || m.gender === this.filterGender;
+                        const matchStatus = !this.filterStatus || m.statusKehidupan === this.filterStatus;
+
+                        const matchUsia = !this.filterUsia || (() => {
+                            if (!m.tanggalLahir) return false;
+                            const age = this.calculateAge(m.tanggalLahir);
+                            if (age === null) return false;
+                            if (this.filterUsia === 'anak') return age < 12;
+                            if (this.filterUsia === 'remaja') return age >= 12 && age <= 17;
+                            if (this.filterUsia === 'dewasa') return age >= 18 && age <= 59;
+                            if (this.filterUsia === 'lansia') return age >= 60;
+                            return true;
+                        })();
+
+                        return matchQuery && matchKeturunan && matchGenerasi && matchGender && matchStatus && matchUsia;
+                    });
+                },
+
+                recentMembers() {
+                    return [...this.members].reverse().slice(0, 5);
+                },
+
+                // Calendar & Reminders computed properties
+                upcomingBirthdays() {
+                    const currentMonth = new Date().getMonth() + 1;
+                    return this.members.filter(m => {
+                        if (m.statusKehidupan !== 'Masih Hidup' || !m.tanggalLahir) return false;
+                        const birthMonth = new Date(m.tanggalLahir).getMonth() + 1;
+                        return birthMonth === currentMonth;
+                    }).map(m => {
+                        const d = new Date(m.tanggalLahir);
+                        return {
+                            ...m,
+                            day: d.getDate(),
+                            tanggalFormatted: `${d.getDate()} ${this.getMonthName(d.getMonth())}`
+                        };
+                    }).sort((a, b) => a.day - b.day);
+                },
+
+                upcomingBirthdaysCount() {
+                    return this.upcomingBirthdays.length;
+                },
+
+                upcomingHauls() {
+                    const currentMonth = new Date().getMonth() + 1;
+                    return this.members.filter(m => {
+                        if (m.statusKehidupan !== 'Wafat / Almarhum' || !m.tanggalWafat) return false;
+                        const text = m.tanggalWafat.toLowerCase();
+                        const monthNames = ['januari', 'februari', 'maret', 'april', 'mei', 'juni', 'juli', 'agustus', 'september', 'oktober', 'november', 'desember'];
+                        return monthNames.some((mName, idx) => (idx + 1 === currentMonth) && text.includes(mName));
+                    });
+                },
+
+                upcomingHaulsCount() {
+                    return this.upcomingHauls.length;
+                }
+            },
+
+            methods: {
+                getMonthName(idx) {
+                    const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+                    return months[idx] || '';
+                },
+
+                handleGenerasiOptionChange() {
+                    if (this.selectedGenerasiOption !== 'Lainnya') {
+                        this.formData.generasi = this.selectedGenerasiOption;
+                    } else {
+                        this.formData.generasi = '';
+                    }
+                },
+
+                tabClass(tab) {
+                    return this.currentTab === tab 
+                        ? 'bg-amber-400 text-slate-950 font-black shadow-md' 
+                        : 'text-emerald-100 hover:bg-emerald-900/70 hover:text-amber-300';
+                },
+
+                mobileTabClass(tab) {
+                    return this.currentTab === tab 
+                        ? 'bg-amber-400 text-slate-950 font-black' 
+                        : 'text-emerald-100 hover:bg-emerald-900';
+                },
+
+                countGender(gender) {
+                    return this.members.filter(m => m.gender === gender).length;
+                },
+
+                countStatus(status) {
+                    return this.members.filter(m => m.statusKehidupan === status).length;
+                },
+
+                countByGen(gen) {
+                    return this.members.filter(m => m.generasi === gen).length;
+                },
+
+                getPercentage(val) {
+                    if (!this.members.length) return 0;
+                    return Math.round((val / this.members.length) * 100);
+                },
+
+                getCountByKeturunan(keturunan) {
+                    return this.members.filter(m => m.keturunan === keturunan).length;
+                },
+
+                filterByKeturunan(keturunan) {
+                    this.filterKeturunan = keturunan;
+                    this.currentTab = 'list';
+                },
+
+                resetFilters() {
+                    this.searchQuery = '';
+                    this.filterKeturunan = '';
+                    this.filterGenerasi = '';
+                    this.filterGender = '';
+                    this.filterStatus = '';
+                    this.filterUsia = '';
+                },
+
+                calculateAge(tanggalLahir) {
+                    if (!tanggalLahir) return null;
+                    const birthDate = new Date(tanggalLahir);
+                    if (isNaN(birthDate.getTime())) return null;
+                    const today = new Date();
+                    let age = today.getFullYear() - birthDate.getFullYear();
+                    const monthDiff = today.getMonth() - birthDate.getMonth();
+                    if (monthDiff < 0 || (monthDiff === 0 && today.getDate() < birthDate.getDate())) {
+                        age--;
+                    }
+                    return age >= 0 ? age : null;
+                },
+
+                getMembersByKeturunanAndGen(keturunan, gen) {
+                    return this.members.filter(m => m.keturunan === keturunan && m.generasi === gen);
+                },
+
+                getWaLink(hp) {
+                    if (!hp) return '#';
+                    let cleaned = hp.replace(/\D/g, '');
+                    if (cleaned.startsWith('0')) {
+                        cleaned = '62' + cleaned.substring(1);
+                    }
+                    return `https://wa.me/${cleaned}`;
+                },
+
+                getBirthdayWaMsg(b) {
+                    if (!b.hp) return '#';
+                    let cleaned = b.hp.replace(/\D/g, '');
+                    if (cleaned.startsWith('0')) cleaned = '62' + cleaned.substring(1);
+                    const msg = encodeURIComponent(`Barakallah fi umrik saudaraku ${b.nama}! Selamat ulang tahun, semoga sehat selalu, murah rezeki, dan senantiasa dalam lindungan Allah SWT. Aamiin YRA. (Salam dari Keluarga Besar Bani H. Aceng)`);
+                    return `https://wa.me/${cleaned}?text=${msg}`;
+                },
+
+                copyYasinanNotice(h) {
+                    const txt = `Bismillah. Mendoakan almarhum/ah ${h.nama} (${h.keturunan}) yang wafat pada ${h.tanggalWafat || 'bulan ini'}. Semoga dilapangkan kuburnya dan diampuni segala dosa-dosanya. Aamiin YRA. Lahul Fatihah...`;
+                    
+                    const el = document.createElement('textarea');
+                    el.value = txt;
+                    document.body.appendChild(el);
+                    el.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(el);
+
+                    this.showToast('Teks doa & haul berhasil disalin ke clipboard!');
+                },
+
+                getFormattedTTL(m) {
+                    if (!m.tempatLahir && !m.tanggalLahir) return '-';
+                    const tempat = m.tempatLahir || '';
+                    const tgl = m.tanggalLahir || '';
+                    const age = (m.statusKehidupan === 'Masih Hidup' && m.tanggalLahir) ? this.calculateAge(m.tanggalLahir) : null;
+                    const ageStr = age !== null ? ` (${age} tahun)` : '';
+                    if (tempat && tgl) return `${tempat}, ${tgl}${ageStr}`;
+                    return (tempat || tgl) + ageStr;
+                },
+
+                onImageError(e) {
+                    e.target.style.display = 'none';
+                },
+
+                triggerPrint() {
+                    window.print();
+                },
+
+                // Announcements Control
+                getAnnBadgeClass(category) {
+                    if (!category) return 'bg-emerald-700 text-white';
+                    const cat = category.toLowerCase();
+                    if (cat.includes('arisan') || cat.includes('pertemuan')) return 'bg-amber-400 text-slate-950';
+                    if (cat.includes('pernikahan') || cat.includes('syukuran')) return 'bg-pink-500 text-white';
+                    if (cat.includes('duka') || cat.includes('wafat')) return 'bg-slate-800 text-amber-300';
+                    return 'bg-emerald-700 text-white';
+                },
+
+                openAnnouncementModal() {
+                    this.annForm = { category: '', title: '', content: '', location: '', contact: '' };
+                    this.showAnnouncementModal = true;
+                },
+
+                saveAnnouncement() {
+                    const newAnn = {
+                        id: Date.now(),
+                        ...this.annForm,
+                        date: new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'short', year: 'numeric' })
+                    };
+                    this.announcements.unshift(newAnn);
+                    localStorage.setItem('bani_aceng_announcements', JSON.stringify(this.announcements));
+                    this.showAnnouncementModal = false;
+                    this.showToast('Pengumuman baru berhasil dipublikasikan!');
+                },
+
+                deleteAnnouncement(id) {
+                    this.announcements = this.announcements.filter(a => a.id !== id);
+                    localStorage.setItem('bani_aceng_announcements', JSON.stringify(this.announcements));
+                    this.showToast('Pengumuman berhasil dihapus.');
+                },
+
+                // Modals Controls
+                openAddModal() {
+                    this.isEdit = false;
+                    this.selectedGenerasiOption = this.genList[0];
+                    this.formData = {
+                        id: Date.now(),
+                        keturunan: this.keturunanList[0],
+                        nama: '',
+                        panggilan: '',
+                        fotoUrl: '',
+                        generasi: this.genList[0],
+                        gender: 'Laki-laki',
+                        statusKehidupan: 'Masih Hidup',
+                        tempatLahir: '',
+                        tanggalLahir: '',
+                        tanggalWafat: '',
+                        tempatMakam: '',
+                        ortu: '',
+                        pasangan: '',
+                        hp: '',
+                        pekerjaan: '',
+                        alamat: ''
+                    };
+                    this.showFormModal = true;
+                },
+
+                editMember(member) {
+                    if (!this.isAdmin) {
+                        this.openAdminModal('Login Admin diperlukan untuk mengedit data.');
+                        return;
+                    }
+                    this.isEdit = true;
+                    this.formData = { ...member };
+                    if (this.genList.includes(member.generasi)) {
+                        this.selectedGenerasiOption = member.generasi;
+                    } else {
+                        this.selectedGenerasiOption = 'Lainnya';
+                    }
+                    this.showFormModal = true;
+                },
+
+                closeFormModal() {
+                    this.showFormModal = false;
+                },
+
+                viewDetail(member) {
+                    this.selectedDetail = member;
+                },
+
+                promptDeleteMember(member) {
+                    if (!this.isAdmin) {
+                        this.openAdminModal('Login Admin diperlukan untuk menghapus data.');
+                        return;
+                    }
+                    this.deleteCandidate = member;
+                },
+
+                async confirmDeleteMember() {
+                    if (!this.deleteCandidate) return;
+                    const idToDelete = this.deleteCandidate.id;
+                    this.members = this.members.filter(m => m.id !== idToDelete);
+                    this.saveLocalData();
+
+                    if (this.apiUrl) {
+                        await this.deleteFromGoogleSheets(idToDelete);
+                    }
+
+                    this.showToast('Data anggota keluarga berhasil dihapus.');
+                    this.deleteCandidate = null;
+                },
+
+                async saveMember() {
+                    this.isSaving = true;
+                    try {
+                        if (this.isEdit) {
+                            const index = this.members.findIndex(m => m.id === this.formData.id);
+                            if (index !== -1) {
+                                this.members[index] = { ...this.formData };
+                            }
+                        } else {
+                            this.members.push({ ...this.formData });
+                        }
+
+                        this.saveLocalData();
+
+                        if (this.apiUrl) {
+                            await this.saveToGoogleSheets(this.formData);
+                        }
+
+                        this.showToast(this.isEdit ? 'Data berhasil diperbarui!' : 'Anggota keluarga baru berhasil disimpan!');
+                        this.closeFormModal();
+                    } catch (e) {
+                        console.error(e);
+                        this.showToast('Terjadi kesalahan saat menyimpan data.');
+                    } finally {
+                        this.isSaving = false;
+                    }
+                },
+
+                // Storage & Google Sheets Sync
+                saveLocalData() {
+                    localStorage.setItem('bani_aceng_members', JSON.stringify(this.members));
+                },
+
+                loadLocalData() {
+                    const data = localStorage.getItem('bani_aceng_members');
+                    if (data) {
+                        try {
+                            this.members = JSON.parse(data);
+                        } catch (e) {
+                            this.members = [];
+                        }
+                    }
+
+                    const ann = localStorage.getItem('bani_aceng_announcements');
+                    if (ann) {
+                        try {
+                            this.announcements = JSON.parse(ann);
+                        } catch(e) {}
+                    }
+                },
+
+                saveApiUrl() {
+                    this.apiUrl = this.apiUrlInput.trim();
+                    localStorage.setItem('bani_aceng_api_url', this.apiUrl);
+                    this.showToast('URL Google Apps Script disimpan!');
+                    if (this.apiUrl) {
+                        this.fetchFromGoogleSheets();
+                    }
+                },
+
+                async fetchFromGoogleSheets(forceToast = false) {
+                    if (!this.apiUrl) return;
+                    this.isLoadingData = true;
+                    try {
+                        const res = await fetch(this.apiUrl + '?action=read');
+                        const json = await res.json();
+                        if (json && Array.isArray(json.data)) {
+                            this.members = json.data;
+                            this.saveLocalData();
+                            if (forceToast) this.showToast('Data Google Spreadsheet berhasil dimuat!');
+                        }
+                    } catch (err) {
+                        console.error('Error fetching Google Sheets:', err);
+                        if (forceToast) this.showToast('Gagal terhubung ke Google Sheet. Menggunakan cache lokal.');
+                    } finally {
+                        this.isLoadingData = false;
+                    }
+                },
+
+                async saveToGoogleSheets(memberData) {
+                    if (!this.apiUrl) return;
+                    try {
+                        await fetch(this.apiUrl, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ action: 'save', member: memberData })
+                        });
+                    } catch (err) {
+                        console.error('Error saving to Google Sheets:', err);
+                    }
+                },
+
+                async deleteFromGoogleSheets(id) {
+                    if (!this.apiUrl) return;
+                    try {
+                        await fetch(this.apiUrl, {
+                            method: 'POST',
+                            mode: 'no-cors',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ action: 'delete', id: id })
+                        });
+                    } catch (err) {
+                        console.error('Error deleting from Google Sheets:', err);
+                    }
+                },
+
+                // Admin Auth Controls
+                openAdminModal(notice = '') {
+                    this.adminModalNotice = notice;
+                    this.adminPasswordInput = '';
+                    this.adminError = false;
+                    this.showAdminModal = true;
+                },
+
+                loginAdmin() {
+                    if (this.adminPasswordInput === this.adminPasswordStored) {
+                        this.isAdmin = true;
+                        localStorage.setItem('bani_aceng_is_admin', 'true');
+                        this.showAdminModal = false;
+                        this.showToast('Login Admin Berhasil!');
+                    } else {
+                        this.adminError = true;
+                    }
+                },
+
+                logoutAdmin() {
+                    this.isAdmin = false;
+                    localStorage.removeItem('bani_aceng_is_admin');
+                    this.showToast('Anda telah keluar dari mode Admin.');
+                },
+
+                openChangePasswordModal() {
+                    this.changePwForm = { oldPassword: '', newPassword: '', confirmPassword: '' };
+                    this.changePwError = '';
+                    this.showChangePasswordModal = true;
+                },
+
+                closeChangePasswordModal() {
+                    this.showChangePasswordModal = false;
+                },
+
+                changeAdminPassword() {
+                    if (this.changePwForm.oldPassword !== this.adminPasswordStored) {
+                        this.changePwError = 'Kata sandi saat ini tidak cocok.';
+                        return;
+                    }
+                    if (this.changePwForm.newPassword.length < 4) {
+                        this.changePwError = 'Kata sandi baru minimal 4 karakter.';
+                        return;
+                    }
+                    if (this.changePwForm.newPassword !== this.changePwForm.confirmPassword) {
+                        this.changePwError = 'Konfirmasi kata sandi baru tidak cocok.';
+                        return;
+                    }
+
+                    this.adminPasswordStored = this.changePwForm.newPassword;
+                    localStorage.setItem('bani_aceng_admin_pw', this.adminPasswordStored);
+                    this.closeChangePasswordModal();
+                    this.showToast('Kata sandi Admin berhasil diperbarui!');
+                },
+
+                // Export & Import Backup JSON
+                exportData() {
+                    const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(this.members, null, 2));
+                    const downloadAnchor = document.createElement('a');
+                    downloadAnchor.setAttribute("href", dataStr);
+                    downloadAnchor.setAttribute("download", `Backup_Silsilah_Bani_Haji_Aceng_${new Date().toISOString().slice(0,10)}.json`);
+                    document.body.appendChild(downloadAnchor);
+                    downloadAnchor.click();
+                    downloadAnchor.remove();
+                    this.showToast('File backup JSON berhasil diunduh.');
+                },
+
+                importData(event) {
+                    const file = event.target.files[0];
+                    if (!file) return;
+                    const reader = new FileReader();
+                    reader.onload = (e) => {
+                        try {
+                            const imported = JSON.parse(e.target.result);
+                            if (Array.isArray(imported)) {
+                                this.members = imported;
+                                this.saveLocalData();
+                                this.showToast('Data cadangan berhasil diimpor!');
+                            } else {
+                                alert('Format file JSON tidak valid.');
+                            }
+                        } catch (err) {
+                            alert('Gagal membaca file JSON.');
+                        }
+                    };
+                    reader.readAsText(file);
+                },
+
+                showToast(msg) {
+                    this.toast.message = msg;
+                    this.toast.show = true;
+                    setTimeout(() => {
+                        this.toast.show = false;
+                    }, 3000);
+                }
+            },
+
+            mounted() {
+                this.loadLocalData();
+                const storedUrl = localStorage.getItem('bani_aceng_api_url');
+                if (storedUrl) {
+                    this.apiUrl = storedUrl;
+                } else if (DEFAULT_WEB_APP_URL) {
+                    this.apiUrl = DEFAULT_WEB_APP_URL;
+                }
+                
+                if (this.apiUrl) {
+                    this.fetchFromGoogleSheets();
+                }
+
+                const storedAdmin = localStorage.getItem('bani_aceng_is_admin');
+                if (storedAdmin === 'true') {
+                    this.isAdmin = true;
+                }
+
+                const storedPw = localStorage.getItem('bani_aceng_admin_pw');
+                if (storedPw) {
+                    this.adminPasswordStored = storedPw;
+                }
+            }
+        }).mount('#app');
+    </script>
+</body>
+</html>
